@@ -1,0 +1,76 @@
+# Development environment overrides
+global:
+  environment: development
+
+# Development-specific Grafana settings
+grafana:
+  adminPassword: "admin"  # Simple password for dev
+  replicas: 1
+  persistence:
+    enabled: true
+    size: 5Gi
+  ingress:
+    hosts:
+      - grafana.dev.local
+
+# Development-specific Prometheus settings
+prometheus:
+  server:
+    retention: "3d"
+    persistentVolume:
+      enabled: true
+      size: 10Gi
+    ingress:
+      hosts:
+        - prometheus.dev.local
+    resources:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
+  alertmanager:
+    enabled: false  # Disable alertmanager in dev
+  kube-state-metrics:
+    enabled: true
+  prometheus-node-exporter:
+    enabled: true
+
+# Development-specific Loki settings
+loki:
+  loki:
+    limits_config:
+      retention_period: 72h  # 3 days
+      ingestion_rate_mb: 4
+      ingestion_burst_size_mb: 6
+  singleBinary:
+    replicas: 1
+    persistence:
+      enabled: true
+      size: 10Gi
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 512Mi
+  gateway:
+    ingress:
+      hosts:
+        - host: loki.dev.local
+          paths:
+            - path: /
+              pathType: Prefix
+
+# Development-specific Promtail settings
+promtail:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+
