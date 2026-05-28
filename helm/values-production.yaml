@@ -1,0 +1,44 @@
+# Production environment overrides
+global:
+  environment: production
+
+# Production-specific Grafana settings
+grafana:
+  adminPassword: "${GRAFANA_ADMIN_PASSWORD}"  # Will be replaced from GitHub secrets
+  ingress:
+    hosts:
+      - grafana.monitoring.local
+    tls:
+      - secretName: grafana-tls
+        hosts:
+          - grafana.monitoring.local
+
+# Production-specific Prometheus settings
+prometheus:
+  server:
+    retention: "30d"
+    ingress:
+      hosts:
+        - prometheus.monitoring.local
+    resources:
+      requests:
+        cpu: 500m
+        memory: 2Gi
+      limits:
+        cpu: 2000m
+        memory: 4Gi
+
+# Production-specific Loki settings
+loki:
+  loki:
+    limits_config:
+      retention_period: 2160h  # 90 days
+  singleBinary:
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        cpu: 1000m
+        memory: 2Gi
+

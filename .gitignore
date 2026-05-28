@@ -12,7 +12,14 @@ Thumbs.db
 
 # kube / helm 
 *.swp
+helm/charts/
+helm/Chart.lock
+*.tgz
+kubeconfig
+*.kubeconfig
 
 # secrets 
 secrets.yaml
 *.env
+*.pem
+*.key

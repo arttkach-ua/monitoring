@@ -1,0 +1,56 @@
+# Staging environment overrides
+global:
+  environment: staging
+
+# Staging-specific Grafana settings
+grafana:
+  adminPassword: "${GRAFANA_ADMIN_PASSWORD}"
+  replicas: 1
+  ingress:
+    hosts:
+      - grafana.staging.local
+
+# Staging-specific Prometheus settings
+prometheus:
+  server:
+    retention: "7d"
+    persistentVolume:
+      size: 20Gi
+    ingress:
+      hosts:
+        - prometheus.staging.local
+    resources:
+      requests:
+        cpu: 200m
+        memory: 1Gi
+      limits:
+        cpu: 1000m
+        memory: 2Gi
+  alertmanager:
+    persistence:
+      size: 5Gi
+
+# Staging-specific Loki settings
+loki:
+  loki:
+    limits_config:
+      retention_period: 168h  # 7 days
+  singleBinary:
+    replicas: 1
+    persistence:
+      size: 20Gi
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        cpu: 500m
+        memory: 1Gi
+  gateway:
+    ingress:
+      hosts:
+        - host: loki.staging.local
+          paths:
+            - path: /
+              pathType: Prefix
+
